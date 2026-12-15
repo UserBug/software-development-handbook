@@ -1,0 +1,6 @@
+{% assign articles = site.pages | where: 'lang', page.lang | where: 'kind', 'article' | sort: 'title' %}
+{% if articles.size > 0 %}
+<ul>{% for article in articles %}<li><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a>{% if article.description %}<p>{{ article.description | escape }}</p>{% endif %}</li>{% endfor %}</ul>
+{% else %}
+<p>{% if page.lang == 'uk' %}Статті з'являться тут після публікації.{% else %}Articles will appear here when published.{% endif %}</p>
+{% endif %}

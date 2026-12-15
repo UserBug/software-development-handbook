@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+  {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if page.translation_id %}{% assign translations = site.pages | where: 'translation_id', page.translation_id %}{% for translation in translations %}<link rel="alternate" hreflang="{{ translation.lang }}" href="{{ translation.url | absolute_url }}">{% endfor %}{% endif %}
+</head>
+<body>
+  <header><nav aria-label="Language and home">
+    {% assign home_url = '/' %}{% if page.lang == 'en' %}{% assign home_url = '/en/' %}{% elsif page.lang == 'uk' %}{% assign home_url = '/uk/' %}{% endif %}
+    <a class="brand" href="{{ home_url | relative_url }}">{{ site.title | escape }}</a>
+    {% assign en_url = '/en/' %}{% assign uk_url = '/uk/' %}
+    {% if page.translation_id %}
+      {% assign translations = site.pages | where: 'translation_id', page.translation_id %}
+      {% assign en_page = translations | where: 'lang', 'en' | first %}
+      {% assign uk_page = translations | where: 'lang', 'uk' | first %}
+      {% if en_page %}{% assign en_url = en_page.url %}{% endif %}
+      {% if uk_page %}{% assign uk_url = uk_page.url %}{% endif %}
+    {% endif %}
+    <span class="languages"><a lang="en" hreflang="en" href="{{ en_url | relative_url }}" {% if page.lang == 'en' %}aria-current="page"{% endif %}>EN</a><a lang="uk" hreflang="uk" href="{{ uk_url | relative_url }}" {% if page.lang == 'uk' %}aria-current="page"{% endif %}>UK</a></span>
+  </nav></header>
+  <main><article>{{ content }}</article></main>
+</body>
+</html>
