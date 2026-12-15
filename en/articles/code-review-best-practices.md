@@ -1,11 +1,3 @@
----
-title: How to Make Code Review More Effective in the AI Era
-lang: en
-kind: article
-translation_id: code-review-best-practices
-description: Practices for improving human and AI code review, avoiding unnecessary changes, and improving code quality.
----
-
 # How to Make Code Review More Effective in the AI Era
 
 With AI, we can write more code in the same amount of time. But someone still needs to check that it solves the right problem and does not create new ones. How can we make code review more useful, regardless of whether a human or an LLM performs it?
