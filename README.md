@@ -4,7 +4,7 @@ Practical approaches to the full software development lifecycle.
 
 ## Publish
 
-Use the `master` branch and enable Settings > Pages > Deploy from a branch > master > / (root).
+Use the `main` branch and enable Settings > Pages > Deploy from a branch > main > / (root).
 
 ## Add an article
 
