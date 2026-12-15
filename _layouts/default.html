@@ -22,6 +22,6 @@
     {% endif %}
     <span class="languages"><a lang="en" hreflang="en" href="{{ en_url | relative_url }}" {% if page.lang == 'en' %}aria-current="page"{% endif %}>EN</a><a lang="uk" hreflang="uk" href="{{ uk_url | relative_url }}" {% if page.lang == 'uk' %}aria-current="page"{% endif %}>UK</a></span>
   </nav></header>
-  <main><article>{{ content }}</article></main>
+  <main><article>{{ content }}{% if page.kind == 'article' %}{% include license.html %}{% endif %}</article></main>
 </body>
 </html>
