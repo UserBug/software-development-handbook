@@ -6,3 +6,21 @@ exclude: [README.md]
 defaults:
   - scope: {path: ""}
     values: {layout: default}
+  - scope: {path: "en/articles"}
+    values: {lang: en, kind: article}
+  - scope: {path: "uk/articles"}
+    values: {lang: uk, kind: article}
+  - scope:
+      path: "uk/articles/code-review-best-practices.md"
+    values:
+      title: "Як зробити Code Review ефективнішим в епоху AI"
+      translation_id: "code-review-best-practices"
+      description: "Практики для ефективного людського та AI-рев'ю коду, зменшення кількості помилок і покращення якості коду."
+  - scope:
+      path: "en/articles/code-review-best-practices.md"
+    values:
+      title: "How to Make Code Review More Effective in the AI Era"
+      translation_id: "code-review-best-practices"
+      description: "Practices for improving human and AI code review, avoiding unnecessary changes, and improving code quality."
+optional_front_matter:
+  remove_originals: true
