@@ -22,6 +22,11 @@
     {% endif %}
     <span class="languages"><a lang="en" hreflang="en" href="{{ en_url | relative_url }}" {% if page.lang == 'en' %}aria-current="page"{% endif %}>EN</a><a lang="uk" hreflang="uk" href="{{ uk_url | relative_url }}" {% if page.lang == 'uk' %}aria-current="page"{% endif %}>UK</a></span>
   </nav></header>
-  <main><article>{{ content }}{% if page.kind == 'article' %}{% include license.html %}{% endif %}</article></main>
+  <main{% if page.kind == 'article' and page.cover_image %} class="has-cover"{% endif %}>
+    {% if page.kind == 'article' and page.cover_image %}
+      <img class="article-cover" src="{{ page.cover_image | relative_url }}" alt="{{ page.cover_alt | escape }}"{% if page.cover_width and page.cover_height %} width="{{ page.cover_width }}" height="{{ page.cover_height }}"{% endif %} fetchpriority="high">
+    {% endif %}
+    <article>{{ content }}{% if page.kind == 'article' %}{% include license.html %}{% endif %}</article>
+  </main>
 </body>
 </html>

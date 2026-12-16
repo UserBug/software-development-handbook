@@ -15,12 +15,20 @@ defaults:
     values:
       title: "Як зробити Code Review ефективнішим в епоху AI"
       translation_id: "code-review-best-practices"
+      cover_image: "/assets/images/code-review-best-practices.webp"
+      cover_alt: "Дві дзеркальні фігури торкаються пальцями через скло"
+      cover_width: 1536
+      cover_height: 864
       description: "Практики для ефективного людського та AI-рев'ю коду, зменшення кількості помилок і покращення якості коду."
   - scope:
       path: "en/articles/code-review-best-practices.md"
     values:
       title: "How to Make Code Review More Effective in the AI Era"
       translation_id: "code-review-best-practices"
+      cover_image: "/assets/images/code-review-best-practices.webp"
+      cover_alt: "Two mirrored figures touching fingertips through glass"
+      cover_width: 1536
+      cover_height: 864
       description: "Practices for improving human and AI code review, avoiding unnecessary changes, and improving code quality."
 optional_front_matter:
   remove_originals: true
